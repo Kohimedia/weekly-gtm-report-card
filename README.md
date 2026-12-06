@@ -27,14 +27,39 @@ forces a narrative tied to the dashboard definitions and refuses to fill gaps wi
 Trigger phrases: "write our weekly GTM report", "summarise this week's pipeline", "our weekly
 review", "what changed this week", "prep the Monday report".
 
+## Works with
+
+Claude Code, OpenAI Codex, OpenCode, and any Agent Skills-compatible tool.
+
 ## Install
 
 This is a text-only Agent Skill. It needs no API keys, scripts, or services.
+
+| Tool | User-level install | Project-level install |
+|---|---|---|
+| Claude Code | `~/.claude/skills/weekly-gtm-report-card` | `.claude/skills/weekly-gtm-report-card` |
+| OpenAI Codex | `~/.agents/skills/weekly-gtm-report-card` | `.agents/skills/weekly-gtm-report-card` |
+| OpenCode | `~/.config/opencode/skills/weekly-gtm-report-card` | `.opencode/skills/weekly-gtm-report-card` |
+| Other Agent Skills tools | your tool's skills directory | your project's skills directory |
 
 ### Claude Code
 
 ```bash
 git clone https://github.com/Kohimedia/weekly-gtm-report-card.git ~/.claude/skills/weekly-gtm-report-card
+```
+
+### OpenAI Codex
+
+```bash
+git clone https://github.com/Kohimedia/weekly-gtm-report-card.git ~/.agents/skills/weekly-gtm-report-card
+```
+
+Older Codex builds read `~/.codex/skills/weekly-gtm-report-card` instead. If Codex does not
+detect the skill, enable skills in `~/.codex/config.toml`:
+
+```toml
+[features]
+skills = true
 ```
 
 ### OpenCode
@@ -89,7 +114,7 @@ clear the queue by Tuesday.
 This skill ships with 10 cases: 6 normal, 2 edge, 2 adversarial. See
 `evals/README.md` and `evals/results/summary.md`.
 
-Status: needs review — 8/10 cases, mean score 80.4.
+Status: passed 10/10 cases (mean score 93.5) on 2026-12-06.
 
 ## Regional notes
 
